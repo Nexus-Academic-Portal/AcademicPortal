@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- BUBBLES --- */
+.bubbles {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+}
+.bubble {
+    position: absolute;
+    list-style: none;
+    display: block;
+    background-color: rgba(255, 255, 255, 0.5);
+    bottom: -150px;
+    animation: animate 25s linear infinite;
+    border-radius: 50%;
+}
+@keyframes animate {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+}
+
+/* --- CONTAINER --- */
+.main-container {
+    background-color: #fff;
+    width: 95%;
+    max-width: 1000px;
+    height: 600px;
+    display: flex;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.left-side {
+    flex: 1.2;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: white;
+}
+
+.side-content { text-align: center; }
+
+.portal-title-left { font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; }
+.portal-title-left span { display: block; font-size: 1rem; color: #3b82f6; letter-spacing: 4px; text-transform: uppercase; }
+.side-logo { width: 180px; height: 180px; border-radius: 50%; border: 4px solid rgba(59, 130, 246, 0.3); }
+
+/* --- RIGHT SIDE & FORM CENTERING --- */
+.right-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+}
+
+.login-box h2 { font-size: 2rem; color: #0f172a; margin-bottom: 5px; font-weight: 700; }
+.sub-text { color: #64748b; font-size: 0.9rem; margin-bottom: 30px; }
+
+/* --- ICON INSIDE INPUT FIELD --- */
+.input-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-wrapper {
+    position: relative; /* Base para sa absolute icon */
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px; /* Puwesto ng icon sa loob ng box */
+    color: #94a3b8;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px 15px 15px 45px; /* 45px padding sa kaliwa para hindi magpatong ang text sa icon */
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+}
+
+.input-wrapper input:focus {
+    border-color: #3b82f6;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* --- BUTTON & OTHERS --- */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.login-btn:hover { 
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.5);
+}
+
+.error-msg { 
+    background: #fee2e2; 
+    color: #b91c1c; 
+    padding: 10px; 
+    border-radius: 10px; 
+    font-size: 0.85rem; 
+    margin-bottom: 20px;
+}
+.footer-links { 
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-links a { 
+    text-decoration: none; 
+    color: #64748b; 
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.footer-links a:hover { 
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        height: auto;
+        max-width: 95%;
+        margin: 20px;
+        border-radius: 20px;
+    }
+    
+    .left-side {
+        padding: 30px 20px;
+        order: 2;
+    }
+    
+    .right-side {
+        padding: 30px 20px;
+        order: 1;
+    }
+    
+    .portal-title-left {
+        font-size: 1.8rem;
+    }
+    
+    .side-logo {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .login-box h2 {
+        font-size: 1.6rem;
+    }
+    
+    .footer-links {
+        gap: 8px;
+    }
+    
+    .footer-links a {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}
